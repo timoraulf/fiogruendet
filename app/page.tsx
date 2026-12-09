@@ -29,8 +29,10 @@ export default function Start() {
       <Kopf start />
       <main>
         <Hero neuesteNr={s.neueste?.nr ?? null} naechsteNr={s.naechste?.nr ?? null} />
-        <Band eintraege={band.length ? band : band2} />
-        <Band eintraege={band2} dunkel />
+        <div className="baender">
+          <Band eintraege={band.length ? band : band2} />
+          <Band eintraege={band2} dunkel />
+        </div>
 
         {s.neueste && neuWz && (
           <section className="abschnitt dunkel" id="neu" style={{ marginTop: "-3rem", paddingTop: "clamp(7rem, 12vw, 10rem)" }}>
@@ -39,7 +41,7 @@ export default function Start() {
                 folge={s.neueste}
                 werkzeugTitel={neuWz.titel}
                 werkzeugId={neuWz.id}
-                instagram={KANAELE[0].url}
+                kanaele={KANAELE.map((k) => ({ name: k.name, url: k.url }))}
                 zahlen={[
                   { wert: s.online.length, text: s.online.length === 1 ? "Folge online" : "Folgen online" },
                   { wert: offen.filter((w) => w.art === "werkzeug").length, text: "Werkzeuge" },

@@ -7,10 +7,10 @@ type Props = {
   werkzeugTitel: string;
   werkzeugId: string;
   zahlen: { wert: number; text: string }[];
-  instagram: string;
+  kanaele: { name: string; url: string }[];
 };
 
-export default function NeuesteFolge({ folge, werkzeugTitel, werkzeugId, zahlen, instagram }: Props) {
+export default function NeuesteFolge({ folge, werkzeugTitel, werkzeugId, zahlen, kanaele }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const sichtbar = useInView(box, { amount: 0.4 });
@@ -45,7 +45,13 @@ export default function NeuesteFolge({ folge, werkzeugTitel, werkzeugId, zahlen,
           {zahlen.map((z) => <Zahl key={z.text} wert={z.wert} text={z.text} los={sichtbar} />)}
         </div>
         <p style={{ marginTop: "2rem", fontSize: ".9rem", color: "#9a9aa4" }}>
-          Alle Folgen auch auf <a href={instagram} target="_blank" rel="noopener" style={{ color: "#fff", fontWeight: 700 }}>Instagram</a>, TikTok und YouTube.
+          Alle Folgen auch auf{" "}
+          {kanaele.map((k, i) => (
+            <span key={k.name}>
+              <a href={k.url} target="_blank" rel="noopener" style={{ color: "#fff", fontWeight: 700 }}>{k.name}</a>
+              {i < kanaele.length - 2 ? ", " : i === kanaele.length - 2 ? " und " : "."}
+            </span>
+          ))}
         </p>
       </div>
       <motion.div className="handy neu__handy" initial={{ rotate: 6, y: 40, opacity: 0 }} whileInView={{ rotate: -3, y: 0, opacity: 1 }}

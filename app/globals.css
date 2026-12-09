@@ -21,7 +21,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: hidden; }
 body {
   margin: 0;
   background: var(--creme);
@@ -30,7 +30,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
-  overflow-x: clip;
+  overflow-x: hidden;
+  position: relative;
 }
 img, video { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -39,7 +40,7 @@ p { margin: 0; }
 button { font: inherit; color: inherit; }
 ::selection { background: var(--aqua); color: var(--tinte); }
 
-.bahn { width: 100%; max-width: var(--breite); margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+.bahn { width: 100%; max-width: var(--breite); margin: 0 auto; padding: 0 clamp(1.5rem, 5vw, 2.5rem); }
 .kicker {
   font-family: var(--text); font-weight: 700; font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--aqua-tief);
 }
@@ -124,6 +125,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* Laufband */
+.baender { position: relative; z-index: 6; overflow: hidden; padding: 1.2rem 0; margin: -1.2rem 0; }
 .band { position: relative; overflow: hidden; background: var(--aqua); color: var(--tinte); padding: 1rem 0; transform: rotate(-1.6deg); margin: -0.6rem -1rem 0; z-index: 6; box-shadow: 0 10px 30px -18px rgba(23,23,27,.5); }
 .band--dunkel { background: var(--tinte); color: var(--creme); transform: rotate(1.2deg); margin-top: -0.4rem; z-index: 5; }
 .band__spur { display: flex; width: max-content; gap: 2.2rem; animation: lauf 38s linear infinite; }
@@ -164,7 +166,7 @@ button { font: inherit; color: inherit; }
 .handy__glanz { position: absolute; inset: 9px; border-radius: 26px; pointer-events: none; background: linear-gradient(120deg, rgba(255,255,255,.14), transparent 30%); }
 
 /* Folgen-Reihe */
-.reihe { --rand: max(clamp(1.25rem, 4vw, 2.5rem), calc((100vw - var(--breite)) / 2 + clamp(1.25rem, 4vw, 2.5rem))); display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem var(--rand) 2rem; scroll-padding-inline: var(--rand); scrollbar-width: none; cursor: grab; }
+.reihe { --rand: max(clamp(1.5rem, 5vw, 2.5rem), calc((100% - var(--breite)) / 2 + clamp(1.5rem, 5vw, 2.5rem))); display: flex; gap: 1.1rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.5rem var(--rand) 2rem; scroll-padding-inline: var(--rand); scrollbar-width: none; cursor: grab; }
 .reihe::-webkit-scrollbar { display: none; }
 .reihe.zieht { cursor: grabbing; scroll-snap-type: none; }
 .karte-folge { flex: 0 0 auto; width: clamp(200px, 22vw, 240px); scroll-snap-align: start; text-decoration: none; position: relative; }
@@ -322,4 +324,8 @@ button { font: inherit; color: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+}
+@media (max-width: 600px) {
+  .fuss__fio { top: -1.4rem; right: 1.5rem; width: 72px; }
+  .zahlen { gap: 1.5rem; }
 }

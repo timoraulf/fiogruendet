@@ -37,7 +37,7 @@ export const FOLGEN: Folge[] = [
   { id: "f06_physio_remix", nr: 6, datum: "2026-12-13", titel: "„Klingt interessant!“", werkzeug: "1", label: "Werkzeug 1 · Remix",
     hook: "Würden Sie meine Software kaufen?", video: true },
   { id: "f07_fahrradwerkstatt", nr: 7, datum: "2026-12-14", titel: "Für alle mit Fahrrad", werkzeug: "4", label: "Werkzeug 4",
-    hook: "Meine Werkstatt ist für alle, die ein Fahrrad haben!", video: false },
+    hook: "Meine Werkstatt ist für alle, die ein Fahrrad haben!", video: true },
 ];
 
 export type Werkzeug = {

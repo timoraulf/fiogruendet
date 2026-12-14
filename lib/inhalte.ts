@@ -38,6 +38,8 @@ export const FOLGEN: Folge[] = [
     hook: "Würden Sie meine Software kaufen?", video: true },
   { id: "f07_fahrradwerkstatt", nr: 7, datum: "2026-12-14", titel: "Für alle mit Fahrrad", werkzeug: "4", label: "Werkzeug 4",
     hook: "Meine Werkstatt ist für alle, die ein Fahrrad haben!", video: true },
+  { id: "f08_mealprep", nr: 8, datum: "2026-12-15", titel: "Erstmal gratis", werkzeug: "5", label: "Werkzeug 5",
+    hook: "Mein Meal-Prep-Service startet erstmal gratis!", video: true },
 ];
 
 export type Werkzeug = {
@@ -136,6 +138,22 @@ export const WERKZEUGE: Werkzeug[] = [
     objekt: "fahrrad_werkstatt",
     fio: "Meine mobile Fahrradwerkstatt ist für alle mit Fahrrad!",
     timo: "Und wo stellst du dich morgen früh hin?",
+  },
+  {
+    id: "5", art: "werkzeug", nummer: "5", titel: "Preis früh testen.",
+    kurz: "Gratis testet nur, ob es gratis gut ist. Lass vorbestellen, mit kleiner Anzahlung.",
+    warum: "Was nichts kostet, finden fast alle gut. Ob jemand wirklich kauft, merkst du erst, wenn Geld fließt. Eine kleine Anzahlung trennt Interesse von echter Nachfrage.",
+    statt: ["„Wir starten erstmal gratis.“", "„Würdest du dafür zahlen?“"],
+    lieber: ["„Vorbestellen für 10 € Anzahlung.“", "„Der Platz ist reserviert, sobald du zahlst.“"],
+    schritte: [
+      { titel: "Preis festlegen", text: "Nimm einen ehrlichen Preis, den du auch später verlangen willst. Kein Probepreis von null." },
+      { titel: "Vorbestellung anbieten", text: "Eine einfache Seite oder Nachricht: Was es gibt, wann, was es kostet. Dazu eine kleine Anzahlung." },
+      { titel: "Zahlungen zählen", text: "Zähl, wer zahlt, nicht wer „Gefällt mir“ sagt. Wer nicht zahlt, hat dir eine ehrliche Antwort gegeben." },
+    ],
+    fehler: "Gratis starten und hoffen, dass später jemand zahlt.",
+    objekt: "sparschwein",
+    fio: "Mein Meal-Prep-Service startet erstmal gratis!",
+    timo: "Gratis lieben alle. Gratis testet nur, ob es gratis gut ist.",
   },
 ];
 

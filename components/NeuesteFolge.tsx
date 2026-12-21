@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from "react";
 
 type Props = {
   folge: { id: string; nr: number; titel: string; label: string; hook: string };
-  werkzeugTitel: string;
-  werkzeugId: string;
+  werkzeugTitel?: string;
+  werkzeugId?: string;
   zahlen: { wert: number; text: string }[];
   kanaele: { name: string; url: string }[];
 };
@@ -36,10 +36,14 @@ export default function NeuesteFolge({ folge, werkzeugTitel, werkzeugId, zahlen,
       <div>
         <p className="kicker">Folge {folge.nr} · {folge.label}</p>
         <h3>{folge.titel}</h3>
-        <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Timo hat da eine Frage. Das Werkzeug dazu: <b>{werkzeugTitel}</b></p>
+        {werkzeugTitel ? (
+          <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Timo hat da eine Frage. Das Werkzeug dazu: <b>{werkzeugTitel}</b></p>
+        ) : (
+          <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Eine Sonderfolge zu Weihnachten, ganz ohne Lektion.</p>
+        )}
         <div className="neu__knoepfe">
           <button className="knopf knopf--aqua" onClick={tonUm} type="button">{ton ? "Ton aus" : "Mit Ton ansehen"} <span className="pfeil">♪</span></button>
-          <a className="knopf knopf--hell" href={`/werkzeug/${werkzeugId}`}>Werkzeug nachlesen</a>
+          {werkzeugId && <a className="knopf knopf--hell" href={`/werkzeug/${werkzeugId}`}>Werkzeug nachlesen</a>}
         </div>
         <div className="zahlen">
           {zahlen.map((z) => <Zahl key={z.text} wert={z.wert} text={z.text} los={sichtbar} />)}

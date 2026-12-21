@@ -17,7 +17,7 @@ export type Folge = {
   nr: number;
   datum: string; // JJJJ-MM-TT
   titel: string;
-  werkzeug: string; // id aus WERKZEUGE
+  werkzeug?: string; // id aus WERKZEUGE (Sonderfolgen ohne Werkzeug)
   label: string; // wie im Video oben links
   hook: string; // erster Satz von Fio
   video: boolean;
@@ -51,6 +51,10 @@ export const FOLGEN: Folge[] = [
     hook: "Ich hab gesucht: Niemand macht das!", video: true },
   { id: "f14_geschenkbox", nr: 14, datum: "2026-12-21", titel: "Für jeden!", werkzeug: "4", label: "Werkzeug 4 · Remix",
     hook: "Meine Geschenkboxen sind für jeden!", video: true },
+  { id: "f15_bingo", nr: 15, datum: "2026-12-23", titel: "Gründer-Bingo", label: "Weihnachts-Special",
+    hook: "Morgen kommt die Familie? Ich hab Bingo-Karten dabei!", video: true },
+  { id: "f16_wunschzettel", nr: 16, datum: "2026-12-25", titel: "Mein Wunschzettel", label: "Weihnachts-Special",
+    hook: "Mein Wunschzettel als Gründer!", video: true },
 ];
 
 export type Werkzeug = {

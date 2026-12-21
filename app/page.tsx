@@ -15,7 +15,7 @@ export const revalidate = 300; // neue Folgen erscheinen spätestens 5 Minuten n
 export default function Start() {
   const s = stand();
   const offen = s.werkzeuge.filter((w) => w.offen);
-  const neuWz = s.neueste ? s.werkzeuge.find((w) => w.id === s.neueste!.werkzeug) : null;
+  const neuWz = s.neueste?.werkzeug ? s.werkzeuge.find((w) => w.id === s.neueste!.werkzeug) ?? null : null;
   const band = offen.map((w) => ({ klein: w.art === "mythos" ? "Mythos" : `Werkzeug ${w.nummer}`, gross: w.titel }));
   const band2 = [
     { klein: "Fio", gross: "Erst fragen. Dann kaufen." },
@@ -34,13 +34,13 @@ export default function Start() {
           <Band eintraege={band2} dunkel />
         </div>
 
-        {s.neueste && neuWz && (
+        {s.neueste && (
           <section className="abschnitt dunkel" id="neu" style={{ marginTop: "-3rem", paddingTop: "clamp(7rem, 12vw, 10rem)" }}>
             <div className="bahn">
               <NeuesteFolge
                 folge={s.neueste}
-                werkzeugTitel={neuWz.titel}
-                werkzeugId={neuWz.id}
+                werkzeugTitel={neuWz?.titel}
+                werkzeugId={neuWz?.id}
                 kanaele={KANAELE.map((k) => ({ name: k.name, url: k.url }))}
                 zahlen={[
                   { wert: s.online.length, text: s.online.length === 1 ? "Folge online" : "Folgen online" },

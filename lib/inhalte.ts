@@ -55,6 +55,12 @@ export const FOLGEN: Folge[] = [
     hook: "Morgen kommt die Familie? Ich hab Bingo-Karten dabei!", video: true },
   { id: "f16_wunschzettel", nr: 16, datum: "2026-12-25", titel: "Mein Wunschzettel", label: "Weihnachts-Special",
     hook: "Mein Wunschzettel als Gründer!", video: true },
+  { id: "f17_mythen", nr: 17, datum: "2026-12-27", titel: "Fünf Mythen in 30 Sekunden", label: "Mythen-Check",
+    hook: "Man braucht eine geniale Idee.", video: true },
+  { id: "f18_kassenbon", nr: 18, datum: "2026-12-29", titel: "Fios 2026 als Kassenbon", label: "Jahresrückblick",
+    hook: "Mein Gründerjahr auf einem Kassenbon!", video: true },
+  { id: "f19_kalender", nr: 19, datum: "2026-12-31", titel: "2027 gründe ich!", label: "Silvester-Special",
+    hook: "2027 gründe ich!", video: true },
 ];
 
 export type Werkzeug = {

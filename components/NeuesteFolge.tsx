@@ -39,7 +39,7 @@ export default function NeuesteFolge({ folge, werkzeugTitel, werkzeugId, zahlen,
         {werkzeugTitel ? (
           <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Timo hat da eine Frage. Das Werkzeug dazu: <b>{werkzeugTitel}</b></p>
         ) : (
-          <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Eine Sonderfolge zu Weihnachten, ganz ohne Lektion.</p>
+          <p className="neu__zitat">Fio: <b>„{folge.hook}“</b> Eine Sonderfolge, ganz ohne neues Werkzeug.</p>
         )}
         <div className="neu__knoepfe">
           <button className="knopf knopf--aqua" onClick={tonUm} type="button">{ton ? "Ton aus" : "Mit Ton ansehen"} <span className="pfeil">♪</span></button>

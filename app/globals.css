@@ -329,3 +329,10 @@ button { font: inherit; color: inherit; }
   .fuss__fio { top: -1.4rem; right: 1.5rem; width: 72px; }
   .zahlen { gap: 1.5rem; }
 }
+
+/* Feuerprobe-Hinweis */
+.feuerprobe-box { background: var(--tinte); color: #fff; border-radius: 2rem; padding: clamp(1.8rem, 5vw, 3rem); display: grid; gap: 1rem; justify-items: start; }
+.feuerprobe-box .kicker { color: var(--aqua); }
+.feuerprobe-box h2 { margin: 0; }
+.feuerprobe-box p { max-width: 38rem; margin: 0; }
+.feuerprobe-code { font-size: 0.95rem; opacity: 0.85; }

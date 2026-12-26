@@ -10,6 +10,8 @@ import Fuss from "@/components/Fuss";
 import Auf from "@/components/Auf";
 import { KANAELE, TIMO_URL, stand } from "@/lib/inhalte";
 
+const FEUERPROBE_URL = "https://app.raulf-consulting.com/feuerprobe?code=FIO49&utm_source=fiogruendet";
+
 export const revalidate = 300; // neue Folgen erscheinen spätestens 5 Minuten nach Veröffentlichung
 
 export default function Start() {
@@ -79,6 +81,20 @@ export default function Start() {
               <p>Jedes Werkzeug aus den Videos zum Nachlesen: die falsche Frage, die bessere und drei Schritte für deine eigene Idee.</p>
             </Auf>
             <Werkzeugkiste werkzeuge={s.werkzeuge} />
+          </div>
+        </section>
+
+        <section className="abschnitt" id="feuerprobe" style={{ paddingTop: "2rem" }}>
+          <div className="bahn">
+            <Auf className="feuerprobe-box">
+              <p className="kicker">Prüf deine eigene Idee</p>
+              <h2>Die Feuerprobe. Kostenlos.</h2>
+              <p>Die KI schreibt dir auf, woran deine Idee scheitern kann, und gibt dir die Fragen für echte Gespräche. Die Gespräche führst du selbst. Danach siehst du, was hält.</p>
+              <a className="knopf knopf--aqua" href={FEUERPROBE_URL} target="_blank" rel="noopener">Feuerprobe starten <span className="pfeil">→</span></a>
+              {new Date() < new Date("2027-02-01") && (
+                <p className="feuerprobe-code">Für alle aus dem Kanal: Profi-Kit mit Code <b>FIO49</b> für 49 statt 99 € (bis 31.1.2027).</p>
+              )}
+            </Auf>
           </div>
         </section>
 

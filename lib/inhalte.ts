@@ -61,6 +61,10 @@ export const FOLGEN: Folge[] = [
     hook: "Mein Gründerjahr auf einem Kassenbon!", video: true },
   { id: "f19_kalender", nr: 19, datum: "2026-12-31", titel: "2027 gründe ich!", label: "Silvester-Special",
     hook: "2027 gründe ich!", video: true },
+  { id: "f20_feuerprobe", nr: 20, datum: "2027-01-02", titel: "Fio macht die Feuerprobe", label: "KI sinnvoll",
+    hook: "Meine neue Idee: ein Brotzeit-Abo fürs Büro!", video: true },
+  { id: "f21_ki_gegenspieler", nr: 21, datum: "2027-01-04", titel: "Die KI sagt, meine Idee ist genial", label: "KI sinnvoll #1",
+    hook: "Die KI sagt, meine Idee ist genial!", video: true },
 ];
 
 export type Werkzeug = {
